@@ -15,7 +15,7 @@ contract Staking {
     uint256 public stakingDuration = 4 days;
 
     address public owner;
-    mapping(address => StakeInfo> public stakes;
+    mapping(address => StakeInfo) public stakes;
 
     event Staked(address indexed user, uint256 amount);
     event Claimed(address indexed user, uint256 reward);
