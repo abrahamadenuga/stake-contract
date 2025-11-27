@@ -14,22 +14,22 @@ contract StakeTest is Test {
     TaesvinkCoin token;
     address user = address(0x123);
 
-    uint256 constant initialSupply = 1_000_000 ether;
-    uint256 constant rewardRate = 10 ether;
+    //uint256 constant initialSupply = 1_000_000 ether;
+    uint256 constant rewardRate = 10;
 
 
     function setUp() public {
         token = new TaesvinkCoin("Taesvink Coin","TSV", 1_000_000 ether);
         staking = new Staking(address(token), rewardRate);
 
-        token.transfer(user,100 ether);
+        token.transfer(user,100);
 
         vm.prank(user);
         token.approve(address(staking), type(uint256).max);
     }
 
     function testStake() public {
-        uint256 amount = 50 ether;
+        uint256 amount = 50;
 
 
         vm.expectEmit(true, true, false, true);
@@ -40,7 +40,7 @@ contract StakeTest is Test {
 
         assertEq(token.balanceOf(address(staking)), amount, "Staking contract did not receive tokens");
 
-        assertEq(token.balanceOf(user),100 ether - amount, "User balance not reduced");
+        assertEq(token.balanceOf(user),100 - amount, "User balance not reduced");
 
 
         (uint256 stakedAmount, uint256 startTime, bool claimed) = staking.stakes(user);
@@ -59,10 +59,10 @@ contract StakeTest is Test {
     function testStakeFailsIfAlreadyStaking() public {
         vm.startPrank(user);
 
-        staking.stake(10 ether);
+        staking.stake(10);
 
         vm.expectRevert("Already staking");
-        staking.stake(5 ether);
+        staking.stake(5);
 
         vm.stopPrank();
     }
